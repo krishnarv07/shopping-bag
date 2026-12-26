@@ -93,21 +93,70 @@ body:has(.sheet[open]){overflow:hidden}
 .ticket.used .use{color:#554e48;box-shadow:none;border-color:#84776855;font-size:13px}
 .ticket.used .ready{background:#e6f5eb;color:#146142;font-weight:700}
 @container(max-width:230px){.ticket .inside h3{font-size:13px}.ticket .use{min-width:70px;font-size:12px;padding:5px 9px}.ticket .metric strong{font-size:18px}.ticket .ready{padding:3px 4px}.ticket .inside small{font-size:10px;gap:5px}}
+
+#all{display:flex;align-items:center;gap:8px;font-weight:700}
+.chevron{display:inline-block;width:8px;height:8px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);margin:0 3px 4px 2px;transition:transform .18s}
+#all[aria-expanded=true] .chevron,#gst[open] .chevron{transform:rotate(225deg);margin-bottom:-3px}
+#schemeList{padding:12px 0 16px;border-bottom:1px solid #e7ded5}
+#schemeCards{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:none;padding:2px 18px;cursor:grab;-webkit-overflow-scrolling:touch}
+#schemeCards::-webkit-scrollbar{display:none}
+#schemeCards.dragging{cursor:grabbing;user-select:none}
+#schemeCards:focus-visible{outline:2px solid #ae823a;outline-offset:-2px}
+#schemeCards .ticket button{cursor:pointer}
+#schemeCards .ticket{flex:0 0 min(85%,405px);min-width:0;width:auto;margin:0}
+#overview{padding-top:14px;padding-bottom:14px}
+#gst summary{justify-content:space-between;cursor:pointer}
+#gst summary:after{display:none}
+.gstLabel{display:inline-flex;align-items:center;gap:7px}
+.gstBreak{padding-left:18px;font-size:13px;color:#625b53}
+.gstBreak .line{margin:12px 0}
+.payable{overflow:visible}
+.payLabel{min-width:0;display:flex;flex-direction:column;gap:4px}
+#afterRed{font-size:11px;color:#675d54}
+.hintWrap{position:relative;display:inline-flex;vertical-align:middle;white-space:normal}
+#hint{width:28px;height:28px;padding:0!important;cursor:pointer}
+.hintWrap #tip{position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);width:285px;max-width:calc(100vw - 46px);z-index:20;background:white;border:1px solid #dfd5ca;border-radius:12px;box-shadow:0 7px 28px #39201922;padding:15px;text-align:left;font-weight:400;font-size:12px;line-height:1.55;white-space:normal;color:#302521;margin:0}
+#tip span{display:block}
+#tip span+span{border-top:1px solid #eae4dd;padding-top:10px;margin-top:10px}
+.hintWrap #tip:after{content:"";position:absolute;height:9px;width:9px;transform:rotate(45deg);background:white;border-bottom:1px solid #dfd5ca;border-right:1px solid #dfd5ca;left:calc(50% - 5px);bottom:-5px}
+.hintWrap:has(#tip:not([hidden])):before{content:"";position:absolute;width:40px;height:10px;bottom:100%;left:-5px}
+.couponEntry{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:0}
+.couponEntry small{display:block;margin-top:4px}
+.couponIcon{font-size:24px;color:var(--w)}
+.couponArrow{font-size:25px;margin-left:auto}
+.couponList{display:grid;gap:13px;margin:16px 0;overflow:auto}
+.offer{display:flex;border:1px solid #e7dcce;border-radius:13px;background:#fff;overflow:hidden}
+.offerStrip{background:#f4e6cb;color:#855c24;font-weight:700;writing-mode:vertical-rl;transform:rotate(180deg);padding:12px 9px;text-align:center}
+.offerBody{flex:1;padding:15px;min-width:0}
+.offerBody small{display:block;margin-top:9px}
+.offerBody .outline{color:var(--w);font-weight:700}
+
+@media(max-width:600px){#schemeList{padding:10px 0 13px}#schemeCards{padding-inline:14px}#schemeCards .ticket{flex-basis:85%}#all{font-size:12px}#tip{width:250px}}
+
+.scrollControl{padding:9px 20px 2px;display:flex;justify-content:center}
+#schemeScrubber{appearance:none;-webkit-appearance:none;width:min(100%,300px);height:42px;padding:0;margin:0;background:transparent;cursor:ew-resize;touch-action:none;outline-offset:3px}
+#schemeScrubber::-webkit-slider-runnable-track{height:14px;border-radius:99px;background:linear-gradient(180deg,#eeebe7,#f7f5f2);box-shadow:inset 3px 3px 6px #d8d2cc,inset -3px -3px 6px #fff,0 1px 1px #fff}
+#schemeScrubber::-webkit-slider-thumb{-webkit-appearance:none;width:58px;height:24px;border-radius:99px;background:linear-gradient(145deg,#ffffff 8%,#e9e5e0 100%);border:1px solid #c8c1b8;box-shadow:3px 4px 7px #42362426,-3px -3px 6px #fff,inset 1px 1px 2px #fff,inset -1px -1px 3px #c9c2b9;margin-top:-5px}
+#schemeScrubber::-moz-range-track{height:14px;border-radius:99px;background:linear-gradient(180deg,#eeebe7,#f7f5f2);box-shadow:inset 3px 3px 6px #d8d2cc,inset -3px -3px 6px #fff}
+#schemeScrubber::-moz-range-thumb{width:56px;height:22px;border-radius:99px;background:linear-gradient(145deg,#fff,#e9e5e0);border:1px solid #c8c1b8;box-shadow:3px 4px 7px #42362426,-3px -3px 6px #fff,inset 1px 1px 2px #fff}
+#schemeScrubber:focus-visible{outline:2px solid var(--w)}
+.comingSoon{font-size:12px;color:#746b61;font-weight:600;white-space:nowrap;background:#f3f0eb;border-radius:7px;padding:8px 10px}
+@media(max-width:600px){.scrollControl{padding:2px 18px 0}#schemeScrubber{width:min(100%,280px)}}
 </style>
 <header><div class="row bar"><h1 id=heading>Shopping Bag</h1><div class=logo></div></div><div class="steps"><button onclick="go(false)" class=active><i>1</i>Bag</button><span id=step><button onclick="go(true)"><i>2</i>Checkout</button></span><span><i>3</i>Payment</span></div></header>
 <main><section><div class="row label"><b>Your items (2)</b><small>Prices include VA</small></div><div class=card id=products></div>
 <div class=card id=address hidden><h2>Delivery address</h2><p>Surendar Babu · Koramangala, Bengaluru 560034</p><small>Billing and delivery addresses are the same.</small></div>
-<div class="card redeem" id=red><div class="row head pad"><div><h2>Scheme Redemption</h2><small id=count aria-live=polite></small></div><button id=all aria-haspopup=dialog onclick="picker()">View all schemes ›</button><button hidden id=editBag onclick="go(false);$('red').scrollIntoView({block:'center'});$('all').focus()">Edit in Shopping Bag ›</button></div>
-<div id=rail tabindex=0 aria-label="Savings schemes"></div><div class=controls><button class=arrow id=prev aria-label="Previous scheme" onclick="slide(current-1)">‹</button><div id=dots></div><button class=arrow id=forward aria-label="Next scheme" onclick="slide(current+1)">›</button></div><div id=overview class=pad><div class="grid labels"><span>Metal</span><span>Product weight</span><span>Redeemed</span><span>Weight to pay for</span></div><div id=weights></div>
-<p class=note>Your schemes cover metal weight only. VA and GST stay the same.</p></div>
+<div class="card redeem" id=red><div class="row head pad"><div><h2>Scheme Redemption</h2><small id=count aria-live=polite></small></div><button id=all aria-expanded=false aria-controls=schemeList onclick="toggleList()">Choose schemes <i class=chevron></i></button><button hidden id=editBag onclick="go(false);toggleList(true);$('red').scrollIntoView({block:'center'});$('all').focus()">Edit in Shopping Bag ›</button></div>
+<div id=schemeList hidden><div id=schemeCards tabindex=0 role=region aria-label="Available schemes, scroll horizontally"></div><div class=scrollControl><input id=schemeScrubber type=range min=0 max=1000 step=1 value=0 aria-label="Scroll through schemes" aria-controls=schemeCards></div></div><div id=overview class=pad><div class="grid labels"><span>Metal</span><span>Product weight</span><span>Redeemed</span><span>Weight to pay for</span></div><div id=weights></div>
+</div>
 </div><div class="card muted" id=delivery>Delivery to <b>560034</b> &nbsp; · &nbsp; Bengaluru &nbsp; · &nbsp; Insured delivery</div>
 <small></small></section>
-<aside><details class="card deals"><summary><span>◇ &nbsp; Apply coupon</span></summary><form class=coupon onsubmit="event.preventDefault();$('msg').textContent='No matching coupon for this sample order.'"><input placeholder="Enter coupon code" required aria-label="Coupon code"><button class=primary>Apply</button></form><small id=msg></small></details><div class="card summary" id=summary><h2>Order Summary</h2>
+<aside><div class="card deals"><button class=couponEntry onclick="couponPicker()" aria-haspopup=dialog><span class=couponIcon>◇</span><span><b id=couponLabel>Coupons & offers</b><small id=couponSub>Coming soon</small></span><span class=couponArrow>›</span></button></div><div class="card summary" id=summary><h2>Order Summary</h2>
 <div class=line><span>Product(s) price incl. VA <button onclick="info()" aria-label="Show product price breakdown" aria-haspopup="dialog">ⓘ</button></span><b>₹1,29,800</b></div>
-<div class=line>Discounts<span>—</span></div><div class="line rule">Subtotal<b>₹1,29,800</b></div>
-<details><summary>GST (3%)<span style="margin-left:auto">₹3,894</span></summary><div class=fine><div class=line>CGST (1.5%)<span>₹1,947</span></div><div class=line>SGST (1.5%)<span>₹1,947</span></div></div></details>
-<div class=line>Delivery charges<b class=green>Free</b></div><div class="line rule"><b>Total amount incl. VA & GST</b><b>₹1,33,694</b></div>
-<div class=soft><div class=line><b>Payable amount <button id=hint aria-label="Show payable amount formula" aria-expanded=false aria-controls=tip>ⓘ</button></b><b class=amount id=due></b></div><p id=tip hidden><b>Payable amount</b> = (chargeable metal weight × current metal rate) + VA − discounts + GST + delivery charges</p></div>
+<div class=line>Discounts<span id=discount>—</span></div><div class="line rule"><b>Subtotal</b><b id=subtotal>₹1,29,800</b></div>
+<details id=gst><summary><span class=gstLabel>GST (3%) <i class=chevron></i></span><span id=gstAmt>₹3,894</span></summary><div class=gstBreak><div class=line>CGST (1.5%)<span id=cgst>₹1,947</span></div><div class=line>SGST (1.5%)<span id=sgst>₹1,947</span></div></div></details>
+<div class=line><b>Delivery charges</b><b class=green>Free</b></div><div class="line rule"><b>Total amount incl. VA & GST</b><b id=fullTotal>₹1,33,694</b></div>
+<div class="soft payable"><div class=line><div class=payLabel><b>Payable amount <span class=hintWrap><button id=hint aria-label="Show payable amount formula" aria-expanded=false aria-controls=tip>ⓘ</button><span id=tip role=tooltip hidden><span><b>Payable amount</b> = (Chargeable metal weight × Current metal rate) + GST on (Total Product Price - Discounts) - Delivery Charges.</span><span><b>Total Product Price</b> = Product(s) price at current metal rate + VA on Products at current metal rate.</span></span></span></b><small id=afterRed>(After schemes redemption)</small></div><b class=amount id=due></b></div></div>
 <div id=math hidden></div></div><small style="text-align:center">Preview only · No payment or redemption</small></aside></main>
 <footer><div aria-live=polite><small>Payable amount · 2 items</small><b class=amount id=bottom></b></div><button class=primary id=next onclick="advance()">Checkout →</button></footer>
 <dialog id=dialog aria-labelledby=title><div id=grip aria-hidden=true></div><div class=row><h2 id=title></h2><button onclick="dismiss()" aria-label=Close>✕</button></div><div id=body></div></dialog>
@@ -134,17 +183,29 @@ function ticket(i){
 let [id,s,b,f,a]=data[i],metal=i<2?'e-Gold':'e-Silver'
 return '<article data-card="'+i+'" class="ticket '+(i<2?'gold':'silver')+'"><div class=strip>'+metal+'</div><div class=inside><div class=row><h3>'+names[i]+'</h3><span class=ready>'+(on[i]?'✓ Applied':'Matured')+'</span></div><small>'+metal+' · PBn'+id+' <button class=more onclick="detail('+i+')">Details ⓘ</button></small><div class="row metric"><strong>'+g(total(i))+'</strong><button class=use onclick="toggle('+i+')">+ Apply</button></div></div></article>'
 }
-$('rail').innerHTML=data.map((_,i)=>ticket(i)).join('')
-$('dots').innerHTML=data.map((_,i)=>'<button aria-label="Show '+names[i]+'" onclick="slide('+i+')"></button>').join('')
-let current=0
-function slide(i){let el=$('rail');i=Math.min(3,Math.max(0,i));el.scrollTo({left:el.children[i].offsetLeft-el.children[0].offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
-function dot(){let el=$('rail');if(el.hidden)return;current=Math.min(3,Math.round(el.scrollLeft/(el.children[1].offsetLeft-el.children[0].offsetLeft)));$('prev').disabled=!current;$('forward').disabled=current===3;[...$('dots').children].forEach((b,j)=>b.classList.toggle('current',j===current))}
-$('rail').onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();slide(current+(e.key==='ArrowRight'?1:-1))}}
-$('rail').onscroll=dot;window.addEventListener("resize",dot);dot()
-function picker(){if(checkout)return;
+$('schemeCards').innerHTML=data.map((_,i)=>ticket(i)).join('')
+const strip=$('schemeCards'),scrubber=$('schemeScrubber')
+function syncScrubber(){const max=strip.scrollWidth-strip.clientWidth;scrubber.value=max>0?Math.round(strip.scrollLeft/max*1000):0;scrubber.disabled=max<=0}
+scrubber.addEventListener('input',()=>{strip.scrollLeft=(strip.scrollWidth-strip.clientWidth)*(Number(scrubber.value)/1000)})
+strip.addEventListener('scroll',syncScrubber,{passive:true})
+window.addEventListener('resize',syncScrubber)
+let drag=null
+strip.addEventListener('pointerdown',e=>{
+ if(e.pointerType!=='mouse'||e.button!==0||e.target.closest('button'))return
+ drag={id:e.pointerId,x:e.clientX,left:strip.scrollLeft}
+ strip.setPointerCapture(e.pointerId);strip.classList.add('dragging')
+})
+strip.addEventListener('pointermove',e=>{if(drag&&drag.id===e.pointerId)strip.scrollLeft=drag.left+drag.x-e.clientX})
+for(const type of ['pointerup','pointercancel','lostpointercapture'])strip.addEventListener(type,()=>{drag=null;strip.classList.remove('dragging')})
+strip.addEventListener('keydown',e=>{if(e.target!==strip||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();let x=e.key==='Home'?0:e.key==='End'?strip.scrollWidth:strip.scrollLeft+(e.key==='ArrowRight'?1:-1)*strip.firstElementChild.offsetWidth;strip.scrollTo({left:x,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})})
+function toggleList(force){const el=$('schemeList');const open=typeof force==='boolean'?force:el.hidden;if(checkout&&open)return;el.hidden=!open;$('all').setAttribute('aria-expanded',open);if(open)requestAnimationFrame(syncScrubber)}
+const offers=[{name:'WELCOME',value:500,description:'Preview · ₹500 off'},{name:'CELEBRATION',value:1000,description:'Preview · ₹1,000 off'}]
+let appliedCoupon=-1
+function couponPicker(){
  $('dialog').className='sheet'
- show('Choose schemes','<small>Apply or remove a scheme to update your total.</small><div class=list>'+data.map((_,i)=>ticket(i)).join('')+'</div><button id=review class=primary onclick="dismiss()">Done</button>');$('dialog').scrollTop=0;render()
+ show('Choose a coupon','<small>Coupon offers will be available soon.</small><div class=couponList>'+offers.map((o,i)=>'<article class="offer"><div class=offerStrip>'+r(o.value)+' OFF</div><div class=offerBody><div class=row><b>'+o.name+'</b><span class=comingSoon>Coming soon</span></div><small>'+o.description+'</small></div></article>').join('')+'</div>')
 }
+function selectCoupon(i){appliedCoupon=appliedCoupon===i?-1:i;render(true);dismiss()}
 $('dialog').addEventListener('close',()=>{$('dialog').className='';$('body').innerHTML=''})
 function detail(i){
 let [id,s,b,f,a]=data[i],d=$('detail')
@@ -156,15 +217,17 @@ document.body.insertAdjacentHTML('beforeend','<dialog id=detail aria-labelledby=
 function render(flash=false){
 let w=[0,0],n=0;on.forEach((v,i)=>{if(v){w[i>>1]+=total(i);n++}
 })
-let l=10000-w[0],s=100000-w[1],a=l*10,b=s/10,pay=r(a+b+19800+3894)
+let l=10000-w[0],s=100000-w[1],a=l*10,b=s/10,discount=appliedCoupon<0?0:offers[appliedCoupon].value,taxable=129800-discount,gst=taxable*.03,pay=r(Math.round((a+b+19800-discount+gst)*100)/100)
+$('discount').textContent=discount?'− '+r(discount):'—';$('subtotal').textContent=r(taxable);$('gstAmt').textContent=r(gst);$('cgst').textContent=$('sgst').textContent=r(gst/2);$('fullTotal').textContent=r(taxable+gst)
+$('couponLabel').textContent=discount?offers[appliedCoupon].name+' applied':'Coupons & offers';$('couponSub').textContent=discount?r(discount)+' off · Change or remove':'Coming soon';$('afterRed').hidden=!n
 $('weights').innerHTML=['Gold','Silver'].map((k,i)=>'<div class=grid><b><i class="dot '+(i?'s':'')+'"></i>'+k+'</b><span>'+g(i?100000:10000)+'</span><span>'+g(w[i])+'</span><b>'+g(i?s:l)+'</b></div>').join('')
 $('count').textContent=n+(n===1?' scheme applied':' schemes applied')
 $('overview').hidden=!n
-$('rail').hidden=$('dots').hidden=checkout;dot()
+if(checkout)toggleList(false)
 document.querySelectorAll('[data-card]').forEach(el=>{const i=+el.dataset.card;el.classList.toggle('used',on[i]);el.querySelector('.ready').textContent=on[i]?'✓ Applied':'Matured';el.querySelector('.use').textContent=on[i]?'Remove':'+ Apply';el.querySelector('.use').setAttribute('aria-pressed',on[i])})
 $('all').hidden=checkout;$('editBag').hidden=!checkout
 $('due').textContent=$('bottom').textContent=pay
-$('math').innerHTML=line('Gold · '+g(l)+' × ₹10,000/g',r(a))+line('Silver · '+g(s)+' × ₹100/g',r(b))+line('Metal subtotal',r(a+b))+line('Total value addition (VA)','₹19,800')+line('GST (3%)','₹3,894')+line('Payable amount',pay)
+$('math').innerHTML=line('Gold · '+g(l)+' × ₹10,000/g',r(a))+line('Silver · '+g(s)+' × ₹100/g',r(b))+line('Metal subtotal',r(a+b))+line('Total value addition (VA)','₹19,800')+line('Discounts',discount?'− '+r(discount):'—')+line('GST (3%)',r(gst))+line('Payable amount',pay)
 if(flash)for(let id of ['weights','due','bottom']){let e=$(id);e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')}
 }
 function toggle(i){if(checkout)return;on[i]=!on[i];render(true)}
@@ -174,14 +237,14 @@ function info(){show('Product price breakdown',line('Gold · 10 g × ₹10,000/g
 
 const hint=$('hint'),dlg=$('dialog')
 function reveal(open){$('tip').hidden=!open;hint.setAttribute('aria-expanded',open)}
-hint.onpointerenter=e=>{if(e.pointerType==='mouse')reveal(true)}
-hint.onpointerleave=e=>{if(e.pointerType==='mouse')reveal(false)}
+const wrap=hint.closest('.hintWrap')
+let pinned=false
+wrap.onpointerenter=e=>{if(e.pointerType==='mouse')reveal(true)}
+wrap.onpointerleave=e=>{if(e.pointerType==='mouse'&&!pinned)reveal(false)}
 hint.onfocus=()=>{if(hint.matches(':focus-visible'))reveal(true)}
-hint.onblur=()=>reveal(false)
-hint.onclick=e=>reveal(e.pointerType==='mouse'||$('tip').hidden)
-document.addEventListener('pointerdown',e=>{if(!hint.contains(e.target))reveal(false)})
-document.addEventListener('keydown',e=>{if(e.key==='Escape')reveal(false)})
-
+hint.onclick=e=>{pinned=!pinned;reveal(pinned)}
+document.addEventListener('pointerdown',e=>{if(!wrap.contains(e.target)){pinned=false;reveal(false)}})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){pinned=false;reveal(false)}})
 let pull=null,settling=false
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
 function resetPull(){
