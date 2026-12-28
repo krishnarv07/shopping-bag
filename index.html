@@ -186,6 +186,12 @@ body:has(.sheet[open]){overflow:hidden}
   #schemeCards.moreBelow{mask-image:linear-gradient(to bottom,#000 calc(100% - 12px),transparent)}
 }
 @media(min-width:1000px) and (max-width:1149px){#schemeList{--scheme-height:220px}}
+.couponCodeForm{display:flex;align-items:stretch;gap:0;margin-top:15px;border:1px solid #e2dcd4;border-radius:10px;overflow:hidden;background:white;min-height:45px}
+.couponCodeForm:focus-within{border-color:var(--w)}
+.couponCodeForm input{flex:1;min-width:0;width:100%;border:0;background:white;padding:10px 13px;outline:none;font:inherit;font-size:14px}
+.couponCodeForm button{padding:0 17px;background:var(--w);color:white;font-size:13px;font-weight:700}
+#couponCodeStatus{display:block;margin-top:7px;color:#746b61}
+#couponCodeStatus[hidden]{display:none}
 </style>
 <header><div class="row bar"><h1 id=heading>Shopping Bag</h1><div class=logo></div></div><div class="steps"><button onclick="go(false)" class=active><i>1</i>Bag</button><span id=step><button onclick="go(true)"><i>2</i>Checkout</button></span><span><i>3</i>Payment</span></div></header>
 <main><section><div class="row label"><b>Your items (2)</b><small>Prices include VA</small></div><div class=card id=products></div>
@@ -262,7 +268,7 @@ const offers=[{name:'WELCOME',value:500,description:'Preview · ₹500 off'},{na
 let appliedCoupon=-1
 function couponPicker(){
  $('dialog').className='sheet'
- show('Choose a coupon','<small>Coupon offers will be available soon.</small><div class=couponList>'+offers.map((o,i)=>'<article class="offer"><div class=offerStrip>'+r(o.value)+' OFF</div><div class=offerBody><div class=row><b>'+o.name+'</b><span class=comingSoon>Coming soon</span></div><small>'+o.description+'</small></div></article>').join('')+'</div>')
+ show('Choose a coupon','<small>Coupon offers will be available soon.</small><form class=couponCodeForm onsubmit="event.preventDefault();document.getElementById(&quot;couponCodeStatus&quot;).hidden=false"><input type=text id=couponCode aria-label="Coupon code" placeholder="Enter coupon code" autocomplete=off required><button type=submit>Apply</button></form><small id=couponCodeStatus role=status hidden>Coupon redemption is coming soon.</small><div class=couponList>'+offers.map((o,i)=>'<article class="offer"><div class=offerStrip>'+r(o.value)+' OFF</div><div class=offerBody><div class=row><b>'+o.name+'</b><span class=comingSoon>Coming soon</span></div><small>'+o.description+'</small></div></article>').join('')+'</div>')
 }
 function selectCoupon(i){appliedCoupon=appliedCoupon===i?-1:i;render(true);dismiss()}
 $('dialog').addEventListener('close',()=>{$('dialog').className='';$('body').innerHTML=''})
